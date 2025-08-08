@@ -1,5 +1,7 @@
 package com.example.bankproject.service;
 
+import com.example.bankproject.dto.AccountRequestDto;
+import com.example.bankproject.dto.AccountResponseDto;
 import com.example.bankproject.dto.TransactionRequestDto;
 import com.example.bankproject.dto.TransactionResponseDto;
 import com.example.bankproject.entity.Account;
@@ -61,4 +63,14 @@ public class TransactionService {
         transactionRepository.save(t);
         return "transaction success";
     }
+
+    public AccountResponseDto withdraw(AccountRequestDto accountRequest){
+        String accNo=accountRequest.getAccountNumber();
+        double amount1=accountRequest.getAmount();
+
+        if(accountRequest.getA<=0){
+            throw new InvalidAmountException("Amount must be greater than Zero");
+        }
+    }
+
 }

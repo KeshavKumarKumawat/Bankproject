@@ -9,6 +9,7 @@ import com.example.bankproject.entity.Customer;
 import com.example.bankproject.service.CustomerService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -23,8 +24,9 @@ public class CustomerController {
     private CustomerService customerservice;
 
     @PostMapping("/add")
-    public CustomerResponseDto add(@Valid @RequestBody CustomerRequestDto customerRequest){
-        return customerservice.addAll(customerRequest);
+    public ResponseEntity<CustomerResponseDto> add(@Valid @RequestBody CustomerRequestDto customerRequest){
+        CustomerResponseDto response=customerservice.addAll(customerRequest);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     @GetMapping("/get/{id}")

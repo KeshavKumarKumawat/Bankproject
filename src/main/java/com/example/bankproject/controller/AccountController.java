@@ -5,6 +5,8 @@ import com.example.bankproject.dto.AccountResponseDto;
 import com.example.bankproject.entity.Account;
 import com.example.bankproject.service.AccountService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -20,9 +22,12 @@ public class AccountController {
     // dto mapping
 
     @PostMapping("/add")
-    public AccountResponseDto add(@RequestBody AccountRequestDto accountRequest){
-        return accountservice.addAll(accountRequest);
+    public ResponseEntity<AccountResponseDto> add(@RequestBody AccountRequestDto accountRequest){
+       AccountResponseDto response=accountservice.addAll(accountRequest);
+       return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
+
+
 
     @GetMapping("/get/{id}")
     public Optional<Account> findById(@PathVariable int id){
