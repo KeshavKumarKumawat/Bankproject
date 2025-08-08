@@ -66,11 +66,11 @@ public class TransactionService {
 
     public AccountResponseDto withdraw(AccountRequestDto accountRequest){
         String accNo=accountRequest.getAccountNumber();
-        double amount1=accountRequest.getAmount();
+//        double amount1=accountRequest.getAmount();
 
-        if(accountRequest.getA<=0){
-            throw new InvalidAmountException("Amount must be greater than Zero");
-        }
+//        if(accountRequest.getA<=0){
+//            throw new InvalidAmountException("Amount must be greater than Zero");
+//        }
     }
 
 }
