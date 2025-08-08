@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 public class TransactionRequestDto {
     private String transactionId;
 
-    private float amount;
+    private double amount;
 
     private String transactionType;
     @CreationTimestamp
@@ -29,11 +29,11 @@ public class TransactionRequestDto {
         this.created_at = created_at;
     }
 
-    public float getAmount() {
+    public double getAmount() {
         return amount;
     }
 
-    public void setAmount(float amount) {
+    public void setAmount(double amount) {
         this.amount = amount;
     }
 

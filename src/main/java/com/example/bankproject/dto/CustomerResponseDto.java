@@ -11,7 +11,6 @@ import java.time.LocalDateTime;
 
 public class CustomerResponseDto {
 
-    private  int id;
     private  String name;
     private String phone;
     private  String email;
@@ -20,14 +19,6 @@ public class CustomerResponseDto {
 
     @CreationTimestamp
     private LocalDateTime created_at;
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
-    }
 
     public String getName() {
         return name;

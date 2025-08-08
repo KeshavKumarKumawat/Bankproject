@@ -27,7 +27,7 @@ public class AccountService {
 
 
         AccountResponseDto acc = new AccountResponseDto();
-        acc.setId(account1.getId());
+//        acc.setId(account1.getId());
         acc.setAccountNumber(account1.getAccountNumber());
         acc.setAccountType(account1.getAccountType());
         acc.setCreated_at(account1.getCreated_at());

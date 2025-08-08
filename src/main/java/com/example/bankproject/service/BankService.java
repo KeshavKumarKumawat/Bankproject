@@ -27,7 +27,7 @@ public class BankService {
        Bank bank1=bankrepository.save(bank);
 
         BankResponseDto b1=new BankResponseDto();
-        b1.setId(bank1.getId());
+//        b1.setId(bank1.getId());
         b1.setName(bank1.getName());
         b1.setLocation(bank1.getLocation());
         b1.setCode(bank1.getCode());

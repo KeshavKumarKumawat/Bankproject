@@ -35,7 +35,7 @@ public class TransactionService {
 //        return t;
 //    }
 
-    public String deposit(float amount,TransactionType transactionType){
+    public String deposit(double amount,TransactionType transactionType){
         if(amount<=0){
             throw new InvalidAmountException("Amount must be greater than Zero");
         }

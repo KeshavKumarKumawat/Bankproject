@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
 public class AccountRequestDto {
 
     private String accountNumber;
-    private float balance;
+    private double balance;
 
     public String getAccountNumber() {
         return accountNumber;
@@ -23,11 +23,11 @@ public class AccountRequestDto {
         this.accountNumber = accountNumber;
     }
 
-    public float getBalance() {
+    public double getBalance() {
         return balance;
     }
 
-    public void setBalance(float balance) {
+    public void setBalance(double balance) {
         this.balance = balance;
     }
 }

@@ -32,7 +32,7 @@ public class CustomerService {
         Customer customer1 = customerrepository.save(customer);
 
         CustomerResponseDto cust = new CustomerResponseDto();
-        cust.setId(customer1.getId());
+//        cust.setId(customer1.getId());
 
         cust.setName(customer1.getName());
         cust.setPhone(customer1.getPhone());

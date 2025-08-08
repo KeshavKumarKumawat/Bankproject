@@ -10,21 +10,12 @@ import java.time.LocalDateTime;
 
 public class AccountResponseDto {
 
-    private  int id;
     private String accountNumber;
     private AccountType accountType;
-    private float balance;
+    private double balance;
 
     @CreationTimestamp
     private LocalDateTime created_at;
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
-    }
 
     public LocalDateTime getCreated_at() {
         return created_at;
@@ -50,11 +41,11 @@ public class AccountResponseDto {
         this.accountNumber = accountNumber;
     }
 
-    public float getBalance() {
+    public double getBalance() {
         return balance;
     }
 
-    public void setBalance(float balance) {
+    public void setBalance(double balance) {
         this.balance = balance;
     }
 }

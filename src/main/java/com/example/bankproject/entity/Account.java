@@ -15,7 +15,7 @@ public class Account {
     private String accountNumber= UUID.randomUUID().toString().substring(10);
     @Enumerated(EnumType.STRING)
     private AccountType accountType;
-    private float balance;
+    private double balance;
     @OneToOne
     @JoinColumn(name="customer_id")
     private Customer customer;
@@ -75,11 +75,11 @@ public class Account {
         this.id = id;
     }
 
-    public float getBalance() {
+    public double getBalance() {
         return balance;
     }
 
-    public void setBalance(float balance) {
+    public void setBalance(double balance) {
         this.balance = balance;
     }
 }

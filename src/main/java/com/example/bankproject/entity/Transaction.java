@@ -13,7 +13,7 @@ public class Transaction {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
     private String transactionId;
-    private float amount;
+    private double amount;
     @Enumerated(EnumType.STRING)
     private TransactionType transactionType;
 
@@ -71,11 +71,11 @@ public class Transaction {
         this.customer = customer;
     }
 
-    public float getAmount() {
+    public double getAmount() {
         return amount;
     }
 
-    public void setAmount(float amount) {
+    public void setAmount(double amount) {
         this.amount = amount;
     }
 
