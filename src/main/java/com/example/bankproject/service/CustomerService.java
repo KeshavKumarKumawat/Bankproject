@@ -31,24 +31,52 @@ public class CustomerService {
 
         Customer customer1 = customerrepository.save(customer);
 
-        CustomerResponseDto cust = new CustomerResponseDto();
-//        cust.setId(customer1.getId());
+        CustomerResponseDto customer2 = new CustomerResponseDto();
 
-        cust.setName(customer1.getName());
-        cust.setPhone(customer1.getPhone());
-        cust.setEmail(customer1.getEmail());
-        cust.setAddress(customer1.getAddress());
-        cust.setCreated_at(customer1.getCreated_at());
+        customer2.setName(customer1.getName());
+        customer2.setPhone(customer1.getPhone());
+        customer2.setEmail(customer1.getEmail());
+        customer2.setAddress(customer1.getAddress());
+        customer2.setRole(customer1.getRole());
 
-        return cust;
+        return customer2;
     }
 
-    public Optional<Customer> getOne(int id){
+    public Optional<Customer> findById(int id){
         return customerrepository.findById(id);
     }
 
-    public void delete(int id){
+
+//    public CustomerResponseDto update(CustomerRequestDto customerRequest,int id){
+//        CustomerRequestDto ardto=customerrepository.findById(id).get();
+//       if(ardto!=null){
+//           ardto.setName(customerRequest.getName());
+//           ardto.setAddress(customerRequest.getAddress());
+//           ardto.setEmail(customerRequest.getEmail());
+//           ardto.setPhone(customerRequest.getPhone());
+//
+//           return customerrepository.save(ardto);
+//       }
+//         return null;
+//    }
+
+
+ public CustomerResponseDto update(CustomerRequestDto customerRequest,int id){
+     Customer customer = customerrepository.findById(id)
+             .orElseThrow(() -> new RuntimeException("Account not found with id: " + id));
+     customer.setEmail(customerRequest.getEmail());
+     Customer updated=customerrepository.save(customer);
+     CustomerResponseDto customer1=new CustomerResponseDto();
+     customer1.setName(updated.getName());
+     customer1.setEmail(updated.getEmail());
+     customer1.setAddress(updated.getAddress());
+
+     return customer1;
+ }
+
+    public String delete(int id){
         customerrepository.deleteById(id);
+        return "Data Deleted Successfully";
     }
 
 

@@ -5,29 +5,9 @@ import org.hibernate.annotations.CreationTimestamp;
 import java.time.LocalDateTime;
 
 public class TransactionRequestDto {
-    private String transactionId;
 
     private double amount;
-
-    private String transactionType;
-    @CreationTimestamp
-    private LocalDateTime created_at;
-
-    public String getTransactionId() {
-        return transactionId;
-    }
-
-    public void setTransactionId(String transactionId) {
-        this.transactionId = transactionId;
-    }
-
-    public LocalDateTime getCreated_at() {
-        return created_at;
-    }
-
-    public void setCreated_at(LocalDateTime created_at) {
-        this.created_at = created_at;
-    }
+    private String accountNumber;
 
     public double getAmount() {
         return amount;
@@ -37,11 +17,11 @@ public class TransactionRequestDto {
         this.amount = amount;
     }
 
-    public String getTransactionType() {
-        return transactionType;
+    public String getAccountNumber() {
+        return accountNumber;
     }
 
-    public void setTransactionType(String transactionType) {
-        this.transactionType = transactionType;
+    public void setAccountNumber(String accountNumber) {
+        this.accountNumber = accountNumber;
     }
 }

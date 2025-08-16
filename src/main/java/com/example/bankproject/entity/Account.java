@@ -17,11 +17,11 @@ public class Account {
     private AccountType accountType;
     private double balance;
     @OneToOne
-    @JoinColumn(name="customer_id")
+//    @JoinColumn(name="customer_id")
     private Customer customer;
 
     @ManyToOne
-    @JoinColumn(name="bank_id")
+//    @JoinColumn(name="bank_id")
     private Bank bank;
 
     @CreationTimestamp

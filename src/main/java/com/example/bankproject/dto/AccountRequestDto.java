@@ -1,26 +1,16 @@
 package com.example.bankproject.dto;
 
-import com.example.bankproject.entity.Bank;
-import com.example.bankproject.entity.Customer;
-import jakarta.persistence.Entity;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToOne;
-import org.hibernate.annotations.CreationTimestamp;
-
-import java.time.LocalDateTime;
-
 public class AccountRequestDto {
 
-    private String accountNumber;
-    private double balance;
+private int customerId;
+private  double balance;
 
-    public String getAccountNumber() {
-        return accountNumber;
+    public int getCustomerId() {
+        return customerId;
     }
 
-    public void setAccountNumber(String accountNumber) {
-        this.accountNumber = accountNumber;
+    public void setCustomerId(int customerId) {
+        this.customerId = customerId;
     }
 
     public double getBalance() {

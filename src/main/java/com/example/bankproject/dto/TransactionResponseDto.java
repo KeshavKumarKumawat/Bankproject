@@ -1,17 +1,13 @@
 package com.example.bankproject.dto;
 
-import jakarta.persistence.Id;
 import org.hibernate.annotations.CreationTimestamp;
-
 import java.time.LocalDateTime;
 
 public class TransactionResponseDto {
 
     private String transactionId;
-
     private double amount;
-
-    private String transactionType;
+    private String accountNumber;
 
     @CreationTimestamp
     private LocalDateTime created_at;
@@ -32,12 +28,12 @@ public class TransactionResponseDto {
         this.amount = amount;
     }
 
-    public String getTransactionType() {
-        return transactionType;
+    public String getAccountNumber() {
+        return accountNumber;
     }
 
-    public void setTransactionType(String transactionType) {
-        this.transactionType = transactionType;
+    public void setAccountNumber(String accountNumber) {
+        this.accountNumber = accountNumber;
     }
 
     public LocalDateTime getCreated_at() {

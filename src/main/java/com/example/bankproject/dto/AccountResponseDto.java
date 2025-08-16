@@ -1,17 +1,13 @@
 package com.example.bankproject.dto;
 
-import com.example.bankproject.entity.Bank;
-import com.example.bankproject.entity.Customer;
 import com.example.bankproject.myenum.AccountType;
-import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
-
 import java.time.LocalDateTime;
 
 public class AccountResponseDto {
 
     private String accountNumber;
-    private AccountType accountType;
+    private AccountType accountType=AccountType.SAVING;
     private double balance;
 
     @CreationTimestamp

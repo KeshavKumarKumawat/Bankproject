@@ -13,37 +13,42 @@ import java.util.Map;
 public class GlobalExceptionHandling {
 
 
-        @ExceptionHandler(MethodArgumentNotValidException.class)
-        public ResponseEntity<Map<String, String>> handleValidationException(MethodArgumentNotValidException ex) {
-            String defaultMessage = ex.getBindingResult()
-                    .getFieldErrors()
-                    .get(0) // Get the first field error
-                    .getDefaultMessage();
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<Map<String, String>> handleValidationException(MethodArgumentNotValidException ex) {
+        String defaultMessage = ex.getBindingResult()
+                .getFieldErrors()
+                .get(0) // Get the first field error
+                .getDefaultMessage();
 
-            Map<String, String> errorResponse = new HashMap<>();
-            errorResponse.put("MyDefaultMethod", defaultMessage);
+        Map<String, String> errorResponse = new HashMap<>();
+        errorResponse.put("MyDefaultMethod", defaultMessage);
 
-            return new ResponseEntity<>(errorResponse, HttpStatus.BAD_REQUEST);
+        return new ResponseEntity<>(errorResponse, HttpStatus.BAD_REQUEST);
         }
 
     @ExceptionHandler(InvalidAmountException.class)
-    public String invalidAmountGlobalHandlerMethod(InvalidAmountException ex){
-        return "Invalid amount";
+    public ResponseEntity<String> invalidAmountGlobalHandlerMethod(InvalidAmountException ex){
+        return new ResponseEntity<>(ex.getMessage(),HttpStatus.BAD_REQUEST);
     }
 
     @ExceptionHandler(InvalidAccountNumberException.class)
-    public String invalidAccountNumberGlobalHandlerMethod(InvalidAccountNumberException ex){
-        return "Invalid account number";
+    public ResponseEntity<String> invalidAccountNumberGlobalHandlerMethod(InvalidAccountNumberException ex){
+        return new ResponseEntity<>("Invalid account number",HttpStatus.BAD_REQUEST);
     }
 
     @ExceptionHandler(InvalidLimitReachException.class)
-    public String invalidLimitReachGlobalHandlerMethod(InvalidLimitReachException ex){
-        return "Your account limit has been reached";
+    public ResponseEntity<String> invalidLimitReachGlobalHandlerMethod(InvalidLimitReachException ex){
+        return new ResponseEntity<>("Your account limit has been reached",HttpStatus.BAD_REQUEST);
     }
 
     @ExceptionHandler(EmailNotFound.class)
-    public String emailNotFoundGlobalHandlerMethod(EmailNotFound ex){
-        return "Invalid email";
+    public ResponseEntity<String> emailNotFoundGlobalHandlerMethod(EmailNotFound ex){
+        return new ResponseEntity<>("Invalid email",HttpStatus.BAD_REQUEST);
+     }
+
+     @ExceptionHandler(InvalidPasswordException.class)
+    public ResponseEntity<String> invalidPasswordGlobalHandlerMethod(InvalidPasswordException ex){
+            return new ResponseEntity<>("Invalid password",HttpStatus.BAD_REQUEST);
      }
     }
 
